@@ -1,0 +1,212 @@
+:root {
+  --dark-blue: #0b2e6f;
+  --medium-blue: #1f5fd6;
+  --light-blue: #eef5ff;
+  --white: #ffffff;
+  --text-dark: #1b1b1b;
+  --gray: #6b7280;
+  --border: #d9e4f2;
+  --success: #198754;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--light-blue);
+  color: var(--text-dark);
+}
+
+/* Hele appen gøres mobilvenlig */
+.app {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--light-blue);
+  padding-bottom: 90px; /* plads til bundnavigation */
+}
+
+.topbar {
+  background: linear-gradient(135deg, var(--dark-blue), var(--medium-blue));
+  color: var(--white);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.topbar h1 {
+  font-size: 1.4rem;
+}
+
+.topbar p {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.screen {
+  display: none;
+  padding: 16px;
+}
+
+.screen.active {
+  display: block;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.card h2 {
+  color: var(--dark-blue);
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+}
+
+.card p {
+  color: var(--gray);
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+#saveProfileBtn,
+.favorite-btn,
+.save-note-btn {
+  background: var(--dark-blue);
+  color: var(--white);
+  padding: 10px 14px;
+}
+
+#saveProfileBtn:hover,
+.favorite-btn:hover,
+.save-note-btn:hover {
+  background: var(--medium-blue);
+}
+
+.education-list {
+  display: grid;
+  gap: 12px;
+}
+
+.education-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  background: #fcfdff;
+}
+
+.education-card h3 {
+  color: var(--dark-blue);
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.education-meta {
+  font-size: 0.88rem;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+.education-card p {
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.note-box label {
+  margin-bottom: 6px;
+}
+
+.message {
+  margin-top: 10px;
+  color: var(--success);
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+/* Bundnavigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 430px;
+  width: 100%;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px;
+  z-index: 20;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--gray);
+  padding: 10px 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+.nav-btn.active {
+  background: var(--dark-blue);
+  color: var(--white);
+}

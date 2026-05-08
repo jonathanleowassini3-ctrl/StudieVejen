@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudieVejen</title>
+  <link rel="stylesheet" href="studievejen.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- TOP -->
+    <header class="topbar">
+      <img src="logo.png" alt="StudieVejen logo" class="logo" />
+      <div>
+        <h1>StudieVejen</h1>
+        <p>Find din vej til den rette uddannelse</p>
+      </div>
+    </header>
+
+    <!-- SKÆRM: HJEM -->
+    <section id="homeScreen" class="screen active">
+      <div class="card">
+        <h2>Velkommen</h2>
+        <p>
+          StudieVejen hjælper dig med at søge, filtrere og gemme videregående
+          uddannelser, så du lettere kan finde den rette vej.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Personlige forslag</h2>
+        <p>Forslagene baseres på dine interesser og favoritter.</p>
+        <div id="suggestionsList" class="education-list"></div>
+      </div>
+    </section>
+
+    <!-- SKÆRM: SØG -->
+    <section id="searchScreen" class="screen">
+      <div class="card">
+        <h2>Søg og filtrér</h2>
+
+        <div class="form-group">
+          <label for="searchInput">Søg efter uddannelse</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Fx datalogi, HA eller markedsføringsøkonom"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="areaFilter">Uddannelsesområde</label>
+          <select id="areaFilter">
+            <option value="">Alle områder</option>
+            <option value="Økonomi">Økonomi</option>
+            <option value="IT">IT</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Sundhed">Sundhed</option>
+            <option value="Samfund">Samfund</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="typeFilter">Uddannelsestype</label>
+          <select id="typeFilter">
+            <option value="">Alle typer</option>
+            <option value="Universitet">Universitet</option>
+            <option value="Professionsbachelor">Professionsbachelor</option>
+            <option value="Erhvervsakademi">Erhvervsakademi</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cityFilter">Geografisk placering</label>
+          <select id="cityFilter">
+            <option value="">Alle byer</option>
+            <option value="København">København</option>
+            <option value="Aarhus">Aarhus</option>
+            <option value="Odense">Odense</option>
+            <option value="Aalborg">Aalborg</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Uddannelser</h2>
+        <div id="educationList" class="education-list"></div>
+      </div>
+    </section>
+
+    <!-- SKÆRM: FAVORITTER -->
+    <section id="favoritesScreen" class="screen">
+      <div class="card">
+        <h2>Dine favoritter</h2>
+        <p>Her kan du gemme uddannelser, du vil vende tilbage til.</p>
+        <div id="favoritesList" class="education-list"></div>
+      </div>
+    </section>
+
+    <!-- SKÆRM: PROFIL -->
+    <section id="profileScreen" class="screen">
+      <div class="card">
+        <h2>Din profil</h2>
+        <p>Her kan brugeren gemme oplysninger, så appen bliver mere personlig.</p>
+
+        <div class="form-group">
+          <label for="name">Navn</label>
+          <input type="text" id="name" placeholder="Skriv dit navn" />
+        </div>
+
+        <div class="form-group">
+          <label for="location">Foretrukken by</label>
+          <select id="location">
+            <option value="">Vælg by</option>
+            <option value="København">København</option>
+            <option value="Aarhus">Aarhus</option>
+            <option value="Odense">Odense</option>
+            <option value="Aalborg">Aalborg</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="interest">Interesseområde</label>
+          <select id="interest">
+            <option value="">Vælg interesse</option>
+            <option value="Økonomi">Økonomi</option>
+            <option value="IT">IT</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Sundhed">Sundhed</option>
+            <option value="Samfund">Samfund</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="grade">Karaktergennemsnit</label>
+          <input type="number" id="grade" placeholder="Fx 7.8" step="0.1" min="0" max="12" />
+        </div>
+
+        <button id="saveProfileBtn">Gem profil</button>
+        <p id="profileMessage" class="message"></p>
+      </div>
+    </section>
+
+    <!-- BUNDNAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-screen="homeScreen">Hjem</button>
+      <button class="nav-btn" data-screen="searchScreen">Søg</button>
+      <button class="nav-btn" data-screen="favoritesScreen">Favoritter</button>
+      <button class="nav-btn" data-screen="profileScreen">Profil</button>
+    </nav>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
